@@ -1,0 +1,43 @@
+{
+  "name": "eden-rng-simulator",
+  "version": "1.0.0",
+  "description": "Eden RNG Simulator Desktop App",
+  "author": "ruinoxa",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.ruinoxa.edenrngsimulator",
+    "productName": "Eden RNG Simulator",
+    "files": [
+      "index.html",
+      "main.js",
+      "package.json",
+      "css/**/*",
+      "js/**/*",
+      "assets/**/*"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/app-icon.ico"
+    },
+    "nsis": {
+      "installerIcon": "build/app-icon.ico",
+      "uninstallerIcon": "build/app-icon.ico",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Eden RNG Simulator"
+    }
+  }
+}
