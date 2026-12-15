@@ -1,6 +1,6 @@
 {
   "name": "eden-rng-simulator",
-  "version": "1.0.1",
+  "version": "1.0.5",
   "description": "Eden RNG Simulator Desktop App",
   "author": "ruinoxa",
   "main": "main.js",
@@ -19,9 +19,17 @@
   "build": {
     "appId": "com.ruinoxa.edenrngsimulator",
     "productName": "Eden RNG Simulator",
+    "artifactName": "Eden-RNG-Simulator-Setup-${version}.${ext}",
+    "extraResources": [
+      {
+        "from": "preload.js",
+        "to": "preload.js"
+      }
+    ],
     "files": [
       "index.html",
       "main.js",
+      "preload.js",
       "package.json",
       "css/**/*",
       "js/**/*",

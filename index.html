@@ -9,6 +9,8 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Sarpanch:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<link href="https://fonts.googleapis.com/css2?family=Fondamento&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="css/styles.css">
 
 </head>
@@ -70,7 +72,33 @@
 
             <h2>⏱ ROLL CALCULATOR</h2>
 
-            <div class="label">
+            <div class="calc-mode-buttons">
+
+                <button type="button"
+                    class="calc-mode-btn active"
+                    data-mode="attempts"
+                    onclick="setCalculatorMode('attempts', this)">
+                    ATTEMPTS
+                    <span class="btn-corner tl"></span>
+                    <span class="btn-corner tr"></span>
+                    <span class="btn-corner bl"></span>
+                    <span class="btn-corner br"></span>
+                </button>
+
+                <button type="button"
+                    class="calc-mode-btn"
+                    data-mode="days"
+                    onclick="setCalculatorMode('days', this)">
+                    DAYS
+                    <span class="btn-corner tl"></span>
+                    <span class="btn-corner tr"></span>
+                    <span class="btn-corner bl"></span>
+                    <span class="btn-corner br"></span>
+                </button>
+
+            </div>
+
+            <div class="label" id="calcModeLabel">
                 ATTEMPT NUMBER
             </div>
 
@@ -181,6 +209,17 @@
                     <div class="btn-corner br"></div>
                 </button>
 
+                <button class="speed-btn rainbow-speed-btn" onclick="setSpeed(250,this)">
+                    <span class="rainbow-speed-text">
+                        250X<br>SPEED
+                    </span>
+
+                    <div class="btn-corner tl"></div>
+                    <div class="btn-corner tr"></div>
+                    <div class="btn-corner bl"></div>
+                    <div class="btn-corner br"></div>
+                </button>
+
             </div>
 
         </div>
@@ -190,7 +229,7 @@
 
 
     <!-- DISCORD BUTTON -->
-    <a href="https://discord.gg/ruinsvb"
+    <a href="https://discord.gg/ruin-s-valuable-biomes-1351025793148653668"
     target="_blank"
     rel="noopener"
     class="discord-btn">
@@ -234,6 +273,15 @@ ROLL EVERY 2 MINUTES
 <div class="label">LAST RESULT</div>
 <div id="result">WAITING...</div>
 
+<button id="resetButton" class="reset-progress-btn" type="button">
+    RESET PROGRESS
+
+    <div class="btn-corner tl"></div>
+    <div class="btn-corner tr"></div>
+    <div class="btn-corner bl"></div>
+    <div class="btn-corner br"></div>
+</button>
+
 </div>
 
 </div>
@@ -256,6 +304,17 @@ ROLL EVERY 2 MINUTES
     THE LIMBO
 </div>
 
+<!-- RUINOXA CREATOR SIGNATURE -->
+<div class="creator-signature">
+
+    <span class="signature-line signature-main" data-text="Ruinoxa was here">
+        Ruinoxa was here
+    </span>
+
+    <div class="roman-field" aria-hidden="true"></div>
+
+</div>
+
 <div class="disclaimer">
 Fan-made simulator by 
 <a href="https://discord.com/users/542875554429272094" target="_blank">
@@ -264,7 +323,63 @@ Fan-made simulator by
 • Not affiliated with Sol's RNG
 </div>
 
+<!-- WHAT'S NEW POPUP -->
+<div id="changelogOverlay" class="changelog-overlay" hidden>
+
+    <div class="changelog-box">
+
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <h2 id="changelogTitle">WHAT'S NEW?</h2>
+
+        <div id="changelogContent" class="changelog-content">
+            Loading update notes...
+        </div>
+
+        <button id="closeChangelog" class="changelog-close-btn">
+            GOT IT
+
+            <div class="btn-corner tl"></div>
+            <div class="btn-corner tr"></div>
+            <div class="btn-corner bl"></div>
+            <div class="btn-corner br"></div>
+        </button>
+
+    </div>
+
+</div>
+<!-- END WHAT'S NEW POPUP -->
+
+<div id="app-version">Latest Version: checking...</div>
+
 <script src="js/script.js" defer></script>
 
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+    const versionElement = document.getElementById('app-version');
+
+    try {
+        const response = await fetch(
+            'https://api.github.com/repos/RealAress/Eden-RNG-Simulator/releases/latest'
+        );
+
+        if (!response.ok) {
+            throw new Error('GitHub API request failed');
+        }
+
+        const release = await response.json();
+
+        versionElement.textContent =
+            `Latest Version: ${release.tag_name.replace(/^v/, '')}`;
+
+    } catch (error) {
+        console.error('Could not fetch GitHub version:', error);
+        versionElement.textContent = 'Latest Version: unavailable';
+    }
+});
+</script>
 </body>
 </html>
